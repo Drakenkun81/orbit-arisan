@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitArisan — rotating savings on Stellar</title>
+<style>body{font-family:system-ui;margin:2rem auto;max-width:880px;padding:0 1rem;background:#0b1020;color:#e8ecf8}a{color:#7dd3fc}.card{background:#151b33;border:1px solid #26305a;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}code{word-break:break-all;font-size:.82em}.ok{color:#4ade80}h1{margin-bottom:.2rem}.sub{color:#a5b4d4}</style></head>
+<body><h1>🪐 OrbitArisan</h1><p class="sub">Arisan (rotating savings / ROSCA) on Stellar testnet — contributions audited on Horizon, payouts as claimable balances, keeper agent releases the pot only when it is provably full.</p>
+<div id="app">Loading live demo result…</div>
+<script>
+const ex=h=>`https://stellar.expert/explorer/testnet/tx/${h}`;
+fetch('demo-result.json').then(r=>r.json()).then(d=>{
+ let h=`<div class="card"><b>Circle ${d.plan.id}</b> · ${d.plan.members.length} members · ${d.plan.contributionXlm} XLM/round · pot account <code>${d.pot}</code></div>`;
+ for(const r of d.rounds){h+=`<div class="card"><b>Round ${r.round} → ${r.recipient}</b> <span class="ok">pot full ✓ ${r.audit.collectedXlm} XLM</span><br>`+
+  r.contributions.map(c=>`${c.member} contributed · <a href="${ex(c.hash)}">tx</a>`).join('<br>')+
+  `<br>Payout claimable balance <code>${r.payout.balanceId}</code> · <a href="${ex(r.payout.hash)}">tx</a><br>${r.recipient} claimed · <a href="${ex(r.claimHash)}">tx</a></div>`;}
+ h+=`<div class="card"><b>Reputation (from Horizon history)</b><br>`+d.reputation.map(r=>`${r.name}: ${r.score}/100 (${r.onTime}/${r.rounds} on time)`).join('<br>')+`</div>`;
+ document.getElementById('app').innerHTML=h;
+}).catch(e=>document.getElementById('app').textContent='No demo-result.json yet — run npm run demo');
+</script></body></html>

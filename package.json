@@ -1,0 +1,18 @@
+{
+  "name": "orbit-arisan",
+  "version": "1.0.0",
+  "description": "Rotating savings circles (arisan / ROSCA) on Stellar with an autonomous keeper agent, claimable-balance payouts and on-chain reputation.",
+  "scripts": {
+    "demo": "node src/demo.mjs",
+    "keeper": "node src/keeper.mjs",
+    "serve": "node src/server.mjs",
+    "test": "node --test test/orbit.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.3.0"
+  },
+  "type": "module"
+}
